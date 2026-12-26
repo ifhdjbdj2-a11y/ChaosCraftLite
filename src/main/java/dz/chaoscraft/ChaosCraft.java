@@ -41,16 +41,15 @@ public class ChaosCraft implements ModInitializer {
             new SwordItem(ToolMaterials.IRON, new Item.Settings().attributeModifiers(
                     SwordItem.createAttributeModifiers(ToolMaterials.IRON, 7, -3.2f))));
 
-    // Each boss uses a different built-in Minecraft model and its own combat behavior:
-    // Wither Skeleton (wither hits), Iron Golem (heavy slam/knockback), Ravager (roar/charge).
+    // Each summoner creates its own registered custom entity and model.
     public static final Item SHADOW_SUMMONER = register("shadow_summoner",
-            new BossSummonerItem("Shadow Knight", EntityType.WITHER_SKELETON,
-                    100.0, 14.0, 0.34, 1, 1));
+            new BossSummonerItem("Shadow Knight", SHADOW_KNIGHT_TYPE,
+                    120.0, 14.0, 0.34, 1, 1));
     public static final Item CRYSTAL_SUMMONER = register("crystal_summoner",
-            new BossSummonerItem("Crystal Guardian", EntityType.IRON_GOLEM,
+            new BossSummonerItem("Crystal Guardian", CRYSTAL_GUARDIAN_TYPE,
                     180.0, 22.0, 0.28, 2, 0));
     public static final Item CHAOS_SUMMONER = register("chaos_summoner",
-            new BossSummonerItem("Chaos Beast", EntityType.RAVAGER,
+            new BossSummonerItem("Chaos Beast", CHAOS_BEAST_TYPE,
                     240.0, 26.0, 0.32, 1, 2));
 
     public static final ItemGroup CHAOSCRAFT_GROUP = Registry.register(Registries.ITEM_GROUP,
