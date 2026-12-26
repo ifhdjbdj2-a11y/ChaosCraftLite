@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>CHAOS WORLD — 3D Prototype</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10151e;font-family:system-ui,Arial;color:#fff;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 2px 5px #000}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.panel{background:#101827bb;border:1px solid #ffffff30;border-radius:12px;padding:9px 12px;backdrop-filter:blur(5px);font-size:13px}
+#bossWrap{width:min(48vw,320px)}.bar{height:9px;background:#3c2530;border-radius:20px;overflow:hidden;margin-top:6px}.fill{height:100%;width:100%;background:linear-gradient(90deg,#ff425e,#ff9b50);transition:width .15s}
+#playerWrap{width:145px}.playerbar{background:#26354a}.playerfill{background:linear-gradient(90deg,#32d5a4,#8be86b)}
+#hint{align-self:center;text-align:center;max-width:90vw;background:#101827b8;border-radius:10px;padding:8px 12px;font-size:12px}
+#controls{position:fixed;inset:0;pointer-events:none}.stick{position:absolute;left:22px;bottom:24px;width:116px;height:116px;border:2px solid #ffffff66;border-radius:50%;background:#15223588;pointer-events:auto;touch-action:none}
+#nub{position:absolute;width:48px;height:48px;left:32px;top:32px;border-radius:50%;background:#d9f2ffbb;border:2px solid white}
+.actions{position:absolute;right:18px;bottom:22px;display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
+.action{width:66px;height:66px;border-radius:50%;border:2px solid #ffffffaa;background:#a33d56dd;color:white;font-weight:800;font-size:12px;touch-action:none}
+#jump{width:54px;height:54px;background:#276a9ddd}
+@media(min-width:800px){.stick,.actions{opacity:.8}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+ <div class="top">
+  <div class="panel" id="playerWrap"><b>WARRIOR</b><div class="bar playerbar"><div id="playerHp" class="fill playerfill"></div></div><small id="hpText">100 / 100</small></div>
+  <div class="panel" id="bossWrap"><b>STONE WARDEN · BOSS</b><div class="bar"><div id="bossHp" class="fill"></div></div><small id="bossText">300 / 300</small></div>
+ </div>
+ <div id="hint">Move with WASD or the left stick · Attack to fight · Defeat the Warden</div>
+</div>
+<div id="controls">
+ <div class="stick" id="stick"><div id="nub"></div></div>
+ <div class="actions"><button class="action" id="jump">JUMP</button><button class="action" id="attack">ATTACK</button></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const host=document.querySelector('#game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b8c9);scene.fog=new THREE.Fog(0x91b8c9,24,62);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,100);camera.position.set(0,6,10);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd9efff,0x46513a,2));
+const sun=new THREE.DirectionalLight(0xffedc5,2.2);sun.position.set(-5,10,6);scene.add(sun);
+const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness,flatShading:true});
+const ground=new THREE.Mesh(new THREE.CylinderGeometry(18,18,.8,12),mat(0x526c45));ground.position.y=-.5;scene.add(ground);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(17,12),mat(0x71865a));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;scene.add(floor);
+for(let i=0;i<16;i++){const a=i*Math.PI*2/16,r=13+(i%3);const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.7+(i%3)*.18,0),mat(i%2?0x536d4d:0x687b59));rock.position.set(Math.cos(a)*r,.2,Math.sin(a)*r);rock.scale.y=.7;scene.add(rock)}
+const player=new THREE.Group();scene.add(player);
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.75,3,6),mat(0x2877a8));body.position.y=.95;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.3,8,6),mat(0xe7b88d));head.position.y=1.72;player.add(head);
+const blade=new THREE.Mesh(new THREE.BoxGeometry(.12,.85,.18),mat(0xb9d6e7,.35));blade.position.set(.52,1.05,0);blade.rotation.z=-.35;player.add(blade);
+const boss=new THREE.Group();boss.position.set(0,0,-7);scene.add(boss);
+const stone=mat(0x686d79),glow=new THREE.MeshStandardMaterial({color:0xff633e,emissive:0x9d210b,emissiveIntensity:1.4});
+const torso=new THREE.Mesh(new THREE.DodecahedronGeometry(1.05,0),stone);torso.position.y=1.35;boss.add(torso);
+const headB=new THREE.Mesh(new THREE.BoxGeometry(1.05,.8,.8),stone);headB.position.y=2.55;boss.add(headB);
+for(const x of [-.28,.28]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.11,6,5),glow);eye.position.set(x,2.62,.42);boss.add(eye)}
+for(const x of [-.85,.85]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.48,1.35,.5),stone);arm.position.set(x,1.35,0);arm.rotation.z=x*.28;boss.add(arm)}
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.45,.07,5,12),mat(0xe7a44b));ring.rotation.x=Math.PI/2;ring.position.y=.05;boss.add(ring);
+let hp=100,bhp=300,attackTimer=0,bossTimer=0,move={x:0,z:0},jumpY=0,jumpV=0,dead=false;
+const hpEl=document.querySelector('#playerHp'),bhpEl=document.querySelector('#bossHp'),hpText=document.querySelector('#hpText'),bossText=document.querySelector('#bossText');
+function sound(freq=180,dur=.09){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type='sawtooth';g.gain.setValueAtTime(.06,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur)}catch{}}
+function attack(){if(dead||attackTimer>0)return;attackTimer=.55;sound(260,.12);blade.rotation.x=-1.7;const d=player.position.distanceTo(boss.position);if(d<3.1&&bhp>0){bhp=Math.max(0,bhp-30);boss.rotation.y+=.22;sound(95,.18);if(!bhp){document.querySelector('#hint').textContent='VICTORY! The Stone Warden has fallen. Refresh to play again.';sound(520,.3)}}}
+function jump(){if(jumpY<.03&&!dead){jumpV=.16;sound(330,.06)}}
+document.querySelector('#attack').addEventListener('pointerdown',e=>{e.preventDefault();attack()});
+document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();jump()}if(e.key.toLowerCase()==='j')attack()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let active=false,origin={x:0,y:0};
+stick.addEventListener('pointerdown',e=>{active=true;stick.setPointerCapture(e.pointerId);const r=stick.getBoundingClientRect();origin={x:r.left+r.width/2,y:r.top+r.height/2};updateStick(e)});
+stick.addEventListener('pointermove',e=>{if(active)updateStick(e)});function updateStick(e){let dx=e.clientX-origin.x,dy=e.clientY-origin.y,l=Math.hypot(dx,dy),m=Math.min(34,l);if(l){move.x=dx/l*m/34;move.z=dy/l*m/34}nub.style.transform=`translate(${l?dx/l*m:0}px,${l?dy/l*m:0}px)`}
+function endStick(){active=false;move.x=move.z=0;nub.style.transform='translate(0,0)'}stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))}addEventListener('resize',resize);
+const clock=new THREE.Clock();
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);if(!dead){let x=move.x+(keys.d?1:0)-(keys.a?1:0),z=move.z+(keys.s?1:0)-(keys.w?1:0),l=Math.hypot(x,z);if(l){x/=l;z/=l;player.position.x+=x*dt*5;player.position.z+=z*dt*5;player.rotation.y=Math.atan2(x,z)}player.position.x=THREE.MathUtils.clamp(player.position.x,-13,13);player.position.z=THREE.MathUtils.clamp(player.position.z,-13,13);jumpV-=dt*.48;jumpY=Math.max(0,jumpY+jumpV);if(!jumpY)jumpV=0;player.position.y=jumpY;if(attackTimer>0){attackTimer-=dt;if(attackTimer<=0)blade.rotation.x=0}bossTimer+=dt;if(bossTimer>2.4&&bhp>0){bossTimer=0;if(player.position.distanceTo(boss.position)<3.5&&jumpY<.4){hp=Math.max(0,hp-12);sound(75,.16);if(!hp){dead=true;document.querySelector('#hint').textContent='You were defeated. Refresh to retry.'}}}boss.rotation.y+=dt*.12;torso.position.y=1.35+Math.sin(performance.now()*.002)*.08}
+camera.position.lerp(new THREE.Vector3(player.position.x,6.2,player.position.z+9),.08);camera.lookAt(player.position.x,.8,player.position.z-1.8);
+hpEl.style.width=hp+'%';bhpEl.style.width=(bhp/3)+'%';hpText.textContent=hp+' / 100';bossText.textContent=bhp+' / 300';renderer.render(scene,camera)}
+loop();
+</script>
+</body></html>

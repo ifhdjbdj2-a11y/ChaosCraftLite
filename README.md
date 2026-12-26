@@ -1,21 +1,18 @@
-# ChaosCraft Lite
+# CHAOS WORLD — 3D Prototype
 
-Lightweight Fabric mod project for Minecraft Java 1.21.1.
+A lightweight, browser-based 3D action prototype built with Three.js.
 
-## Version 1.1.0
-- Adds six distinct 32x32 custom item textures for the three weapons and three summoning items.
-- Adds 1.21.1 item model definitions and texture references.
-- Keeps the existing lightweight vanilla-zombie mini-boss implementation.
+## Play
+Open `index.html` in a modern browser with an internet connection (Three.js is loaded from unpkg).
 
-## Features
-- Shadow Blade, Crystal Sword and Chaos Hammer.
-- Three summoning items that spawn tougher named zombie mini-bosses.
-- Uses vanilla entity rendering to keep it lightweight.
+## Controls
+- **Desktop:** WASD to move, Space to jump, J or click ATTACK to attack.
+- **Mobile:** left virtual stick to move, JUMP and ATTACK buttons.
 
-## Build
-Requires Java 21 and Gradle 8.10.2. Run gradle build; the JAR is in build/libs/.
+## Prototype features
+- Low-poly 3D arena and original Stone Warden boss.
+- Player health and boss health.
+- Melee attack, jump, simple boss damage, and generated sound effects.
+- Touch controls and capped renderer pixel ratio for lighter devices.
 
-## Install
-Install Fabric Loader for Minecraft 1.21.1 and Fabric API, then place the mod JAR in the mods folder.
-
-Note: The mini-bosses currently use the vanilla zombie model with increased stats and custom names. Custom boss models, unique abilities and custom sound effects are not included in this version.
+This is an early prototype; more levels, models, animation, and audio can be added later.
