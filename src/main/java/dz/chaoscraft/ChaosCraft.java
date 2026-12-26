@@ -1,7 +1,9 @@
 package dz.chaoscraft;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
 import net.minecraft.item.SwordItem;
 import net.minecraft.item.ToolMaterials;
 import net.minecraft.registry.Registries;
@@ -37,6 +39,14 @@ public class ChaosCraft implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
+            entries.add(SHADOW_BLADE);
+            entries.add(CRYSTAL_SWORD);
+            entries.add(CHAOS_HAMMER);
+            entries.add(SHADOW_SUMMONER);
+            entries.add(CRYSTAL_SUMMONER);
+            entries.add(CHAOS_SUMMONER);
+        });
         System.out.println("ChaosCraft Lite loaded!");
     }
 }
