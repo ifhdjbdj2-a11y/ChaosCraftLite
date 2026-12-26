@@ -2,6 +2,7 @@ package dz.chaoscraft;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.item.Item;
+import net.minecraft.item.SwordItem;
 import net.minecraft.item.ToolMaterials;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -11,11 +12,11 @@ public class ChaosCraft implements ModInitializer {
     public static final String MOD_ID = "chaoscraft";
 
     public static final Item SHADOW_BLADE = register("shadow_blade",
-            new Item(new Item.Settings().sword(ToolMaterials.IRON, 5, -2.2f)));
+            new SwordItem(ToolMaterials.IRON, 5, -2.2f, new Item.Settings()));
     public static final Item CRYSTAL_SWORD = register("crystal_sword",
-            new Item(new Item.Settings().sword(ToolMaterials.DIAMOND, 3, -2.0f)));
+            new SwordItem(ToolMaterials.DIAMOND, 3, -2.0f, new Item.Settings()));
     public static final Item CHAOS_HAMMER = register("chaos_hammer",
-            new Item(new Item.Settings().sword(ToolMaterials.IRON, 7, -3.2f)));
+            new SwordItem(ToolMaterials.IRON, 7, -3.2f, new Item.Settings()));
 
     public static final Item SHADOW_SUMMONER = register("shadow_summoner",
             new BossSummonerItem("Shadow Knight", 45.0f, 8.0));
