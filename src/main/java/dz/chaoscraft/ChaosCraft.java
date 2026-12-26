@@ -1,6 +1,7 @@
 package dz.chaoscraft;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -22,7 +23,7 @@ public class ChaosCraft implements ModInitializer {
 
     public static final ItemGroup CHAOSCRAFT_GROUP = Registry.register(Registries.ITEM_GROUP,
             Identifier.of(MOD_ID, "chaoscraft"),
-            ItemGroup.builder()
+            FabricItemGroup.builder(Identifier.of(MOD_ID, "chaoscraft"))
                     .displayName(Text.translatable("itemGroup.chaoscraft.chaoscraft"))
                     .icon(() -> new ItemStack(SHADOW_BLADE))
                     .entries((context, entries) -> {
