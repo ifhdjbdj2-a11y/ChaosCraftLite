@@ -1,17 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "chaoscraft",
-  "version": "${version}",
+  "version": "1.1.0",
   "name": "ChaosCraft Lite",
-  "description": "Lightweight combat gear and summonable mini-bosses for Minecraft 1.21.1.",
+  "description": "Lightweight combat gear with distinct custom item textures and summonable mini-bosses for Minecraft 1.21.1.",
   "authors": ["ChaosCraft Team"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": { "main": ["dz.chaoscraft.ChaosCraft"] },
-  "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.1",
-    "java": ">=21",
-    "fabric-api": "*"
-  }
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
 }
