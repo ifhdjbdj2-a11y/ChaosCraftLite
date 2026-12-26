@@ -23,7 +23,7 @@ public class ChaosCraft implements ModInitializer {
 
     public static final ItemGroup CHAOSCRAFT_GROUP = Registry.register(Registries.ITEM_GROUP,
             Identifier.of(MOD_ID, "chaoscraft"),
-            FabricItemGroup.builder(Identifier.of(MOD_ID, "chaoscraft"))
+            FabricItemGroup.builder()
                     .displayName(Text.translatable("itemGroup.chaoscraft.chaoscraft"))
                     .icon(() -> new ItemStack(SHADOW_BLADE))
                     .entries((context, entries) -> {
