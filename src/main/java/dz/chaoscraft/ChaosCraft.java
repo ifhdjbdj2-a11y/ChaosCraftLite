@@ -21,15 +21,15 @@ public class ChaosCraft implements ModInitializer {
     public static final EntityType<ChaosBossEntity> SHADOW_KNIGHT_TYPE = Registry.register(
             Registries.ENTITY_TYPE, Identifier.of(MOD_ID, "shadow_knight"),
             EntityType.Builder.create(ChaosBossEntity::new, SpawnGroup.MONSTER)
-                    .dimensions(0.9f, 2.4f).maxTrackingRange(10).build(Identifier.of(MOD_ID, "shadow_knight")));
+                    .dimensions(0.9f, 2.4f).maxTrackingRange(10).build(MOD_ID + ":shadow_knight"));
     public static final EntityType<ChaosBossEntity> CRYSTAL_GUARDIAN_TYPE = Registry.register(
             Registries.ENTITY_TYPE, Identifier.of(MOD_ID, "crystal_guardian"),
             EntityType.Builder.create(ChaosBossEntity::new, SpawnGroup.MONSTER)
-                    .dimensions(1.4f, 2.7f).maxTrackingRange(10).build(Identifier.of(MOD_ID, "crystal_guardian")));
+                    .dimensions(1.4f, 2.7f).maxTrackingRange(10).build(MOD_ID + ":crystal_guardian"));
     public static final EntityType<ChaosBossEntity> CHAOS_BEAST_TYPE = Registry.register(
             Registries.ENTITY_TYPE, Identifier.of(MOD_ID, "chaos_beast"),
             EntityType.Builder.create(ChaosBossEntity::new, SpawnGroup.MONSTER)
-                    .dimensions(1.8f, 3.0f).maxTrackingRange(10).build(Identifier.of(MOD_ID, "chaos_beast")));
+                    .dimensions(1.8f, 3.0f).maxTrackingRange(10).build(MOD_ID + ":chaos_beast"));
 
     public static final Item SHADOW_BLADE = register("shadow_blade",
             new SwordItem(ToolMaterials.IRON, new Item.Settings().attributeModifiers(
