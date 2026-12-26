@@ -12,11 +12,17 @@ public class ChaosCraft implements ModInitializer {
     public static final String MOD_ID = "chaoscraft";
 
     public static final Item SHADOW_BLADE = register("shadow_blade",
-            new SwordItem(ToolMaterials.IRON, 5, -2.2f, new Item.Settings()));
+            new SwordItem(ToolMaterials.IRON,
+                    new Item.Settings().attributeModifiers(
+                            SwordItem.createAttributeModifiers(ToolMaterials.IRON, 5, -2.2f))));
     public static final Item CRYSTAL_SWORD = register("crystal_sword",
-            new SwordItem(ToolMaterials.DIAMOND, 3, -2.0f, new Item.Settings()));
+            new SwordItem(ToolMaterials.DIAMOND,
+                    new Item.Settings().attributeModifiers(
+                            SwordItem.createAttributeModifiers(ToolMaterials.DIAMOND, 3, -2.0f))));
     public static final Item CHAOS_HAMMER = register("chaos_hammer",
-            new SwordItem(ToolMaterials.IRON, 7, -3.2f, new Item.Settings()));
+            new SwordItem(ToolMaterials.IRON,
+                    new Item.Settings().attributeModifiers(
+                            SwordItem.createAttributeModifiers(ToolMaterials.IRON, 7, -3.2f))));
 
     public static final Item SHADOW_SUMMONER = register("shadow_summoner",
             new BossSummonerItem("Shadow Knight", 45.0f, 8.0));
