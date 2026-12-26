@@ -3,6 +3,8 @@ package dz.chaoscraft;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnGroup;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -15,6 +17,19 @@ import net.minecraft.util.Identifier;
 
 public class ChaosCraft implements ModInitializer {
     public static final String MOD_ID = "chaoscraft";
+
+    public static final EntityType<ChaosBossEntity> SHADOW_KNIGHT_TYPE = Registry.register(
+            Registries.ENTITY_TYPE, Identifier.of(MOD_ID, "shadow_knight"),
+            EntityType.Builder.create(ChaosBossEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(0.9f, 2.4f).maxTrackingRange(10).build(Identifier.of(MOD_ID, "shadow_knight")));
+    public static final EntityType<ChaosBossEntity> CRYSTAL_GUARDIAN_TYPE = Registry.register(
+            Registries.ENTITY_TYPE, Identifier.of(MOD_ID, "crystal_guardian"),
+            EntityType.Builder.create(ChaosBossEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(1.4f, 2.7f).maxTrackingRange(10).build(Identifier.of(MOD_ID, "crystal_guardian")));
+    public static final EntityType<ChaosBossEntity> CHAOS_BEAST_TYPE = Registry.register(
+            Registries.ENTITY_TYPE, Identifier.of(MOD_ID, "chaos_beast"),
+            EntityType.Builder.create(ChaosBossEntity::new, SpawnGroup.MONSTER)
+                    .dimensions(1.8f, 3.0f).maxTrackingRange(10).build(Identifier.of(MOD_ID, "chaos_beast")));
 
     public static final Item SHADOW_BLADE = register("shadow_blade",
             new SwordItem(ToolMaterials.IRON, new Item.Settings().attributeModifiers(
@@ -58,6 +73,9 @@ public class ChaosCraft implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        System.out.println("ChaosCraft bosses loaded: Shadow Knight, Crystal Guardian, Chaos Beast");
+        FabricDefaultAttributeRegistry.register(SHADOW_KNIGHT_TYPE, ChaosBossEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CRYSTAL_GUARDIAN_TYPE, ChaosBossEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CHAOS_BEAST_TYPE, ChaosBossEntity.createAttributes());
+        System.out.println("ChaosCraft custom bosses loaded.");
     }
 }

@@ -3,10 +3,24 @@
   "id": "chaoscraft",
   "version": "1.1.0",
   "name": "ChaosCraft Lite",
-  "description": "Lightweight combat gear with distinct custom item textures and summonable mini-bosses for Minecraft 1.21.1.",
-  "authors": ["ChaosCraft Team"],
+  "description": "Three original custom-model bosses, lightweight combat gear and custom textures for Minecraft 1.21.1.",
+  "authors": [
+    "ChaosCraft Team"
+  ],
   "license": "MIT",
   "environment": "*",
-  "entrypoints": { "main": ["dz.chaoscraft.ChaosCraft"] },
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "main": [
+      "dz.chaoscraft.ChaosCraft"
+    ],
+    "client": [
+      "dz.chaoscraft.ChaosCraftClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }
